@@ -1,0 +1,79 @@
+
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>欢迎来到我的网站</title>
+
+    <style>
+
+        body {
+
+            background-color: #f0f4ff;
+
+            text-align: center;
+
+            padding-top: 100px;
+
+            font-family: Arial;
+
+        }
+
+        input {
+
+            padding: 10px;
+
+            font-size: 18px;
+
+        }
+
+        button {
+
+            padding: 10px 20px;
+
+            background-color: #3366cc;
+
+            color: white;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>欢迎！</h1>
+
+    <input id="username" placeholder="请输入你的ID">
+
+    
+<button onclick="window.location.href='gallery.html'">Go</button>
+    <h2 id="result"></h2>
+
+    <script>
+
+        function sayHello() {
+
+            let name = document.getElementById("username").value;
+
+            document.getElementById("result").innerText =
+
+                "你好，" + name + "！欢迎观看！";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

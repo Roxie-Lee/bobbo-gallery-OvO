@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>饽饽写真集</title>
+
+    <style>
+#viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+#bigPhoto {
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+        body {
+
+            margin: 0;
+
+            padding: 30px;
+
+            background: #f8f6f3;
+
+            font-family: Arial, sans-serif;
+
+            text-align: center;
+
+        }
+
+        h1 {
+
+            color: #333;
+
+            letter-spacing: 5px;
+
+        }
+
+        p {
+
+            color: #888;
+
+        }
+
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+
+            max-width: 800px;
+
+            margin: 30px auto;
+
+        }
+
+        .gallery img {
+
+            width: 100%;
+
+            border-radius: 12px;
+
+        }
+.gallery img {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+    </style>
+
+</head>
+
+<body>
+
+    <h1>饽饽写真</h1>
+
+    <p>记录每一个美好的瞬间</p >
+
+   
+
+<div class="gallery">
+
+    <img src="photo1.jpg">
+
+    <img src="photo2.jpg">
+
+    <img src="photo3.jpg">
+
+    <img src="photo4.jpg">
+
+    <img src="photo5.jpg">
+
+    <img src="photo6.jpg">
+
+</div>
+
+
+<div id="viewer" onclick="closePhoto()">
+
+    <span class="close">&times;</span>
+
+    <img id="bigPhoto">
+
+</div>
+
+<script>
+
+    const photos = document.querySelectorAll(".gallery img");
+
+    photos.forEach(photo => {
+
+        photo.onclick = function(event) {
+
+            event.stopPropagation();
+
+            document.getElementById("viewer").style.display = "flex";
+
+            document.getElementById("bigPhoto").src = this.src;
+
+        };
+
+    });
+
+    function closePhoto() {
+
+        document.getElementById("viewer").style.display = "none";
+
+    }
+
+</script>
+</body>
+
+
+<div id="viewer" onclick="closePhoto()">
+
+    <span class="close">&times;</span>
+
+    <img id="bigPhoto">
+
+</div>
+
+<script>
+
+    const photos = document.querySelectorAll(".gallery img");
+
+    photos.forEach(photo => {
+
+        photo.onclick = function(event) {
+
+            event.stopPropagation();
+
+            document.getElementById("viewer").style.display = "flex";
+
+            document.getElementById("bigPhoto").src = this.src;
+
+        };
+
+    });
+
+    function closePhoto() {
+
+        document.getElementById("viewer").style.display = "none";
+
+    }
+
+</script>
+</html>
